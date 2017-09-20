@@ -32,7 +32,7 @@ The method `round()` works with any timeslot duration:
 $timeslot = Timeslot::create('2019-11-04 12:15:15', 3, 30)->round();
 // Will set the start time at 12:00:00 and the end time at 15:29:59 (3h 30m)
 ```
-### 1-hour rounded timeslot shortcut
+### Shortcut: creating a 1-hour rounded timeslot
 Very often, I want to create a default 1-hour timeslot that fits the current hour. The static method `Timeslot::now()` does exactly this:
 ```php
 // Time of instantiation: hh:34:08
@@ -40,15 +40,16 @@ $timeslot = Timeslot::now(); // Duration: 1h, start: hh:00:00, end: hh:59:59
 ```
 ## Getting start and end time from an instance
 Start() and end() methods return **Carbon instances**. This way, you can manipulate them with Carbon methods (e.g. ->toDateTimeString(), ->timestamp, etc.: see the [API docs](http://carbon.nesbot.com/docs/)).
-To get the start and end date of a timeslot, call its `start()` and `end()` methods:
+
+To get the start and end date of a timeslot object, call its `start()` and `end()` methods:
 ```php
 $timeslot = Timeslot::create('2017-08-19 15:08:35')->round();
 $timeslot->start(); // Returns a Carbon instance
 $timeslot->start()->toDateTimeString(); // Returns 2017-08-19 15:00:00
 $timeslot->end()->toDateTimeString(); // Returns 2017-08-19 15:59:59
 ```
-### Creating previous and next timeslot with after() and before()
-These methods create timeslots with a duration identical to that of the timeslot passed. The method `before()` will create a timeslot ending where the current starts, the method `after()` will create one that starts where the current ends.
+## Creating previous and next timeslot with after() and before()
+These static methods return new timeslots with a duration identical to that of the timeslot passed. The method `before()` will create a timeslot ending where the current starts, the method `after()` will create one that starts where the current ends.
 ```php
 $timeslot = new Timeslot('2017-08-19 15:00:00', 0, 30); // Duration: 30m, start: 15:00:00, end: 15:29:59
 $nextTimeslot = Timeslot::after($timeslot); // Duration: 30m, start: 15:30:00, end: 15:59:59
