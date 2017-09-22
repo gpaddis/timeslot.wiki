@@ -60,3 +60,15 @@ $nextTimeslot = Timeslot::after($timeslot);
 $previousTimeslot = Timeslot::before($timeslot); 
 // Duration: 30m, start: 14:30:00, end: 14:59:59
 ```
+
+## The method has()
+By calling `has` on a Timeslot instance, you can check whether a Carbon object is within the timeslot's start and end time.
+```php
+$timeslot = new Timeslot('2017-01-18 15:00:00');
+
+$within = Carbon::parse('2017-01-18 15:00:00');
+$outside = Carbon::parse('2017-01-18 16:30:00');
+
+$timeslot->has($within); // true
+$timeslot->has($outside); // false
+```
